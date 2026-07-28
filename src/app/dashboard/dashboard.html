@@ -1,0 +1,237 @@
+<div class="app-container">
+  
+  <!-- LEFT NAVIGATION SIDEBAR -->
+  <aside class="sidebar">
+    <div class="profile-section">
+  <!-- Points directly to public/hisham.jpg -->
+  <img src="hisham.jpg" alt="Hisham" class="avatar">
+  
+  <div class="profile-info">
+    <h3>Hisham Almeslmani</h3>
+    <span class="role">FrontEnd</span>
+  </div>
+</div>
+
+    <nav class="nav-menu">
+      <button [class.active]="activeTab() === 'dashboard'" (click)="setActiveTab('dashboard')">
+        <mat-icon>dashboard</mat-icon> <span>Dashboard</span>
+      </button>
+      <button [class.active]="activeTab() === 'editor'" (click)="setActiveTab('editor')">
+        <mat-icon>edit</mat-icon> <span>Pell Editor</span>
+      </button>
+      <button [class.active]="activeTab() === 'icon'" (click)="setActiveTab('icon')">
+        <mat-icon>diamond</mat-icon> <span>Icon</span>
+      </button>
+      <button [class.active]="activeTab() === 'profile'" (click)="setActiveTab('profile')">
+        <mat-icon>person</mat-icon> <span>User Profile</span>
+      </button>
+      <button [class.active]="activeTab() === 'ui'" (click)="setActiveTab('ui')">
+        <mat-icon>brush</mat-icon> <span>UI Element</span>
+      </button>
+      <button [class.active]="activeTab() === 'forms'" (click)="setActiveTab('forms')">
+        <mat-icon>assignment</mat-icon> <span>Forms</span>
+      </button>
+      <button [class.active]="activeTab() === 'charts'" (click)="setActiveTab('charts')">
+        <mat-icon>bar_chart</mat-icon> <span>Charts</span>
+      </button>
+      <button [class.active]="activeTab() === 'tables'" (click)="setActiveTab('tables')">
+        <mat-icon>table_chart</mat-icon> <span>Tables</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    
+    <!-- TOP TOOLBAR -->
+    <header class="top-navbar">
+      <div class="nav-left">
+        <button mat-icon-button class="menu-toggle">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <div class="search-box">
+          <mat-icon>search</mat-icon>
+          <input type="text" placeholder="Search project ...">
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button mat-icon-button><mat-icon>notifications</mat-icon></button>
+        <button mat-icon-button><mat-icon>email</mat-icon></button>
+        <button mat-icon-button><mat-icon>account_balance_wallet</mat-icon></button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT BODY -->
+    <main class="content-body">
+      <h2 class="page-title">DASHBOARD</h2>
+
+      @if (activeTab() === 'dashboard') {
+        
+        <!-- SUMMARY METRIC CARDS -->
+        <div class="stats-grid">
+          
+          <div class="stat-card" (click)="toggleDetailPanel('users')">
+            <div class="stat-info">
+              <span class="stat-title">Users</span>
+              <span class="stat-value">{{ usersList().length }} / 251</span>
+            </div>
+            <div class="stat-icon yellow">
+              <mat-icon>people</mat-icon>
+            </div>
+          </div>
+
+          <div class="stat-card" (click)="toggleDetailPanel('messages')">
+            <div class="stat-info">
+              <span class="stat-title">Messages</span>
+              <span class="stat-value">{{ messagesList().length }} messages</span>
+            </div>
+            <div class="stat-icon cyan">
+              <mat-icon>chat</mat-icon>
+            </div>
+          </div>
+
+          <div class="stat-card" (click)="toggleDetailPanel('mails')">
+            <div class="stat-info">
+              <span class="stat-title">Mails</span>
+              <span class="stat-value">{{ mailsList().length }} mails</span>
+            </div>
+            <div class="stat-icon green">
+              <mat-icon>email</mat-icon>
+            </div>
+          </div>
+
+          <div class="stat-card" (click)="toggleDetailPanel('feedback')">
+            <div class="stat-info">
+              <span class="stat-title">Feedback</span>
+              <span class="stat-value">{{ feedbackList().length }} feedbacks</span>
+            </div>
+            <div class="stat-icon red">
+              <mat-icon>warning</mat-icon>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- INTERACTIVE DETAIL OVERLAY PANELS -->
+        @if (activeDetailPanel() === 'users') {
+          <div class="detail-panel-card border-yellow">
+            <div class="panel-header">
+              <h3>Active System Users</h3>
+              <button mat-icon-button (click)="closeDetailPanel()"><mat-icon>close</mat-icon></button>
+            </div>
+            <div class="user-tags">
+              @for (u of usersList(); track u) {
+                <span class="user-chip"><mat-icon>person</mat-icon> {{ u }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        @if (activeDetailPanel() === 'messages') {
+          <div class="detail-panel-card border-cyan">
+            <div class="panel-header">
+              <h3>Recent Messages</h3>
+              <button mat-icon-button (click)="closeDetailPanel()"><mat-icon>close</mat-icon></button>
+            </div>
+            <div class="panel-list">
+              @for (m of messagesList(); track m.text) {
+                <div class="list-item">
+                  <div class="item-header">
+                    <strong>{{ m.sender }}</strong>
+                    <span class="item-time">{{ m.time }}</span>
+                  </div>
+                  <p>{{ m.text }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (activeDetailPanel() === 'mails') {
+          <div class="detail-panel-card border-green">
+            <div class="panel-header">
+              <h3>Inbox Mails</h3>
+              <button mat-icon-button (click)="closeDetailPanel()"><mat-icon>close</mat-icon></button>
+            </div>
+            <div class="panel-list">
+              @for (mail of mailsList(); track mail.subject) {
+                <div class="list-item">
+                  <div class="item-header">
+                    <strong>{{ mail.from }}</strong>
+                    <span class="item-time">{{ mail.date }}</span>
+                  </div>
+                  <p><strong>Subject:</strong> {{ mail.subject }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (activeDetailPanel() === 'feedback') {
+          <div class="detail-panel-card border-red">
+            <div class="panel-header">
+              <h3>User Feedback</h3>
+              <button mat-icon-button (click)="closeDetailPanel()"><mat-icon>close</mat-icon></button>
+            </div>
+            <div class="panel-list">
+              @for (f of feedbackList(); track f.comment) {
+                <div class="list-item">
+                  <div class="item-header">
+                    <strong>{{ f.user }}</strong>
+                    <span class="rating">⭐ {{ f.rating }}/5</span>
+                  </div>
+                  <p>"{{ f.comment }}"</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- LOWER SECTION (BAR CHART + TODO LIST) -->
+        <div class="dashboard-grid">
+          
+          <!-- CHART CARD -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>BAR CHART</h3>
+              <mat-icon class="icon-btn">more_vert</mat-icon>
+            </div>
+            <div class="chart-wrapper">
+              <canvas 
+                baseChart
+                [data]="barChartData"
+                [options]="barChartOptions"
+                [type]="barChartType">
+              </canvas>
+            </div>
+          </div>
+
+          <!-- TODO LIST CARD -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>TODO LIST</h3>
+              <button class="add-btn" (click)="addNewTask()" title="Add Task">+</button>
+            </div>
+            <div class="todo-list">
+              @for (t of tasks(); track t.id) {
+                <label class="todo-item" (click)="toggleTask(t.id)">
+                  <input type="checkbox" [checked]="t.completed">
+                  <span [class.done]="t.completed">{{ t.name }}</span>
+                </label>
+              }
+            </div>
+          </div>
+
+        </div>
+
+      } @else {
+        <div class="placeholder-view">
+          <h3>{{ activeTab() | uppercase }} Section</h3>
+          <p>Content panel initialized.</p>
+        </div>
+      }
+
+    </main>
+  </div>
+</div>
